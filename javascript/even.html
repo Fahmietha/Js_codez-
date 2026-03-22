@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Handling</title>
+  <style>
+    #box {
+      width: 200px;
+      height: 100px;
+      background-color: lightblue;
+      margin-top: 20px;
+      text-align: center;
+      line-height: 100px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Event Handling</h2>
+
+  <button id="clickBtn">Click Me</button>
+  <button id="dblClickBtn">Double Click Me</button>
+
+  <br><br>
+
+  <input type="text" id="inputBox" placeholder="Type something..." />
+
+  <div id="box">Hover me</div>
+
+  <form id="myForm">
+    <br>
+    <input type="text" placeholder="Enter name" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // Click Event
+    const clickBtn = document.getElementById("clickBtn");
+    clickBtn.addEventListener("click", function () {
+      alert("Button clicked!");
+    });
+
+    // Double Click Event
+    document.getElementById("dblClickBtn").addEventListener("dblclick", function () {
+      alert("Button double clicked!");
+    });
+
+    // Mouse Events
+    const box = document.getElementById("box");
+
+    box.addEventListener("mouseover", function () {
+      box.style.backgroundColor = "orange";
+    });
+
+    box.addEventListener("mouseout", function () {
+      box.style.backgroundColor = "lightblue";
+    });
+
+    // Keyboard Event
+    document.getElementById("inputBox").addEventListener("keyup", function (e) {
+      console.log("Key:", e.key);
+    });
+
+    // Form Submit Event
+    document.getElementById("myForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Form submitted!");
+    });
+
+    // Event Object Example
+    clickBtn.addEventListener("click", function (e) {
+      console.log("Event type:", e.type);
+      console.log("Target:", e.target);
+    });
+
+    // Event Delegation
+    document.body.addEventListener("click", function (e) {
+      if (e.target.tagName === "BUTTON") {
+        console.log("Button clicked:", e.target.innerText);
+      }
+    });
+
+    // Remove Event Listener Example
+    function greet() {
+      alert("Hello!");
+    }
+
+    clickBtn.addEventListener("click", greet);
+
+    // Remove after first click
+    clickBtn.addEventListener("click", function () {
+      clickBtn.removeEventListener("click", greet);
+    });
+
+  </script>
+
+</body>
+</html>

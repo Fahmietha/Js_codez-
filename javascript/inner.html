@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>innerHTML Example</title>
+</head>
+<body>
+
+    <h2>JavaScript innerHTML Demo</h2>
+
+    <p id="content">Original Text</p>
+
+    <button onclick="changeContent()">Change Text</button>
+    <button onclick="addHTML()">Add HTML</button>
+
+    <script>
+        function changeContent() {
+            document.getElementById("content").innerHTML = "Hello! Text has been changed.";
+        }
+
+        function addHTML() {
+            document.getElementById("content").innerHTML = "<b>This is bold text using innerHTML</b>";
+        }
+    </script>
+
+</body>
+</html>
